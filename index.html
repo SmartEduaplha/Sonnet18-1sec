@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonnet 18 Lesson & Quiz | Mr. Alaa El-Naggar</title>
+    <style>
+        /* Base Styles for the Worksheet */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap');
+
+        :root {
+            --primary: #581845; /* Deeper color for literature */
+            --secondary: #900c3f;
+            --accent: #ffc300;
+            --light: #fbeedc;
+            --success: #27ae60;
+            --whatsapp: #25D366;
+            --border: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        header h1, header h2 { color: var(--primary); margin: 0; font-family: 'Cairo', sans-serif; }
+        header p { color: #7f8c8d; font-size: 1.2em; margin: 5px 0; }
+
+        /* Poem Text Box */
+        .poem-box {
+            background-color: #fff8e1;
+            padding: 25px;
+            border-left: 5px solid var(--accent);
+            font-family: 'Merriweather', serif;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #444;
+            line-height: 1.8;
+            text-align: center;
+        }
+        
+        /* Audio/Video Box */
+        .audio-box {
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #eef;
+            border-radius: 8px;
+        }
+        .audio-box h3 {
+             text-align: center;
+             color: var(--primary);
+             margin-top: 0;
+        }
+        .audio-box audio {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Analysis Styles */
+        h2 { border-right: 5px solid var(--primary); padding-right: 10px; margin-top: 40px; }
+        h3 { color: var(--primary); margin-top: 25px; }
+
+        .analysis-block {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95em; direction: rtl; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--primary); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        .arabic { font-family: 'Cairo', sans-serif; color: #777; font-size: 0.9em; display: block; margin-top: 5px; }
+        
+        /* Quiz Styles Integration */
+
+        .quiz-section { padding-top: 40px; margin-top: 40px; border-top: 3px dashed var(--secondary); }
+        .info-bar { 
+            background: var(--light); padding: 15px; display: flex; justify-content: space-between; 
+            align-items: center; font-weight: bold; border-bottom: 1px solid #ddd; 
+        }
+
+        .timer { color: var(--accent); font-size: 1.2em; }
+
+        .question-box { padding: 25px; display: none; }
+        .question-box.active { display: block; animation: fadeIn 0.5s; }
+
+        .question-text {
+            font-size: 1.3em; color: var(--primary); text-align: right; direction: rtl;
+            margin-bottom: 20px; line-height: 1.6;
+        }
+
+        .options { display: grid; gap: 15px; direction: rtl; }
+
+        .option-btn {
+            padding: 15px; border: 2px solid #ddd; border-radius: 8px; background: white;
+            cursor: pointer; font-size: 1.1em; transition: all 0.3s; text-align: right;
+        }
+
+        .option-btn:hover { background-color: #f0f8ff; border-color: var(--secondary); }
+        .option-btn.selected { background-color: var(--secondary); color: white; border-color: var(--secondary); }
+        .option-btn.correct { background-color: var(--success); color: white; border-color: var(--success); }
+        .option-btn.wrong { background-color: var(--accent); color: white; border-color: var(--accent); }
+
+        .controls { padding: 20px; text-align: center; border-top: 1px solid #eee; background: #f9f9f9; }
+
+        button.nav-btn {
+            background: var(--secondary); color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; font-size: 1.1em; cursor: pointer; transition: transform 0.2s;
+        }
+        button.nav-btn:hover { transform: scale(1.05); background: #2980b9; }
+
+        .result-box { text-align: center; padding: 40px; display: none; }
+        .score-circle {
+            width: 150px; height: 150px; background: var(--secondary); color: white;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 2.5em; margin: 0 auto 20px;
+        }
+        
+        .whatsapp-btn {
+            background-color: var(--whatsapp); color: white; text-decoration: none; padding: 15px 30px;
+            border-radius: 30px; font-size: 1.2em; display: inline-block; margin-top: 20px;
+            border: none; cursor: pointer; font-weight: bold; transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover { background-color: #128C7E; }
+        
+        .start-screen { padding: 40px; text-align: center; }
+        .input-name {
+            padding: 12px; width: 70%; font-size: 1.2em; margin-bottom: 20px;
+            border: 2px solid #ddd; border-radius: 8px; text-align: center;
+        }
+        .start-quiz-button {
+            background: var(--success); color: white; border: none; padding: 15px 40px;
+            border-radius: 30px; font-size: 1.3em; cursor: pointer; transition: transform 0.2s;
+            margin-top: 30px;
+        }
+        .start-quiz-button:hover { background: #1e8449; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Mr. Alaa El-Naggar</h1>
+            <p>Poetry Analysis & Quiz Lesson Package</p>
+            <h2 style="border:none; margin:10px 0;">Sonnet 18: Shall I compare thee to a summer’s day?</h2>
+            <p style="font-size: 0.9em;">By: William Shakespeare</p>
+        </header>
+
+        <div class="poem-box" dir="ltr">
+            Shall I compare thee to a summer’s day?<br>
+            Thou art more lovely and more temperate:<br>
+            Rough winds do shake the darling buds of May,<br>
+            And summer’s lease hath all too short a date;<br><br>
+            Sometime too hot the eye of heaven shines,<br>
+            And often is his gold complexion dimm'd;<br>
+            And every fair from fair sometime declines,<br>
+            By chance or nature’s changing course untrimm'd;<br><br>
+            But thy eternal summer shall not fade,<br>
+            Nor lose possession of that fair thou ow’st;<br>
+            Nor shall death brag thou wander’st in his shade,<br>
+            When in eternal lines to time thou grow’st:<br><br>
+            So long as men can breathe or eyes can see,<br>
+            So long lives this, and this gives life to thee.
+        </div>
+        
+        <div class="audio-box">
+            <h3>🎧 استمع للقصيدة (Listen to the Poem)</h3>
+            <audio controls style="width: 100%;">
+                <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Sample-OGG-File.ogg" type="audio/ogg">
+                <source src="https://www.learningcontainer.com/wp-content/uploads/2020/02/Sample-MP3-File.mp3" type="audio/mpeg">
+                <p style="color:red; text-align: center; margin-top: 10px;">Your browser does not support the audio element.
+                <br> (الرجاء استخدام متصفح حديث أو التأكد من توفر ملف الصوت.)</p>
+            </audio>
+            <p style="text-align: center; font-size: 0.9em; margin-top: 10px;">(يمكنك التحكم في سرعة الصوت من خلال إعدادات المشغل.)</p>
+        </div>
+
+
+        <div class="analysis-block">
+            <h3>📝 Introduction (مقدمة)</h3>
+            <p dir="ltr">
+                The poet compares his beloved friend to a <strong>Summer's Day</strong>. He wants to prove that his friend is <strong>more beautiful</strong> and **more constant** than summer because summer is short and changes, but his friend's beauty will live forever in this poem.
+                <span class="arabic" dir="rtl">الشاعر يقارن صديقه بيوم صيفي، ويستنتج أن صديقه أفضل لأنه أكثر اعتدالاً وثباتاً، بينما جمال الصيف زائل ومتقلب، والجمال سيخلد عبر هذه القصيدة.</span>
+            </p>
+        </div>
+
+        <h2>🔎 Stanza-by-Stanza Analysis (تحليل الأبيات)</h2>
+
+        <h3>Lines 1-4: The Comparison</h3>
+        <p dir="ltr">The poet asks if he should compare his friend to summer, but realizes his friend is "more lovely and temperate." Summer has rough winds and its beauty is too short (summer's lease).</p>
+        <table>
+            <tr><th>Word</th><th>Arabic</th><th>Word</th><th>Arabic</th></tr>
+            <tr><td>Temperate</td><td>معتدل</td><td>Lease</td><td>مدة/وقت</td></tr>
+            <tr><td>Rough winds</td><td>رياح قوية</td><td>Buds</td><td>براعم الزهور</td></tr>
+        </table>
+
+        <h3>Lines 5-8: Nature's Flaws</h3>
+        <p dir="ltr">Everything in nature changes. The sun ("eye of heaven") is sometimes too hot or covered by clouds ("dimmed"). All beautiful things eventually fade due to bad luck or nature's changing course.</p>
+        <table>
+            <tr><th>Word</th><th>Arabic</th><th>Word</th><th>Arabic</th></tr>
+            <tr><td>Eye of heaven</td><td>الشمس</td><td>Complexion</td><td>لون الوجه</td></tr>
+            <tr><td>Dimmed</td><td>أظلمت/غيمت</td><td>Declines</td><td>يزول/يبهت</td></tr>
+        </table>
+
+        <h3>Lines 9-12: Eternal Beauty (The Volta)</h3>
+        <p dir="ltr">The turn is marked by "But." The poet states his friend's "eternal summer" will never fade. Even Death ("Death brag") cannot take him because he lives within the poem's lines.</p>
+        <table>
+            <tr><th>Word</th><th>Arabic</th><th>Word</th><th>Arabic</th></tr>
+            <tr><td>Eternal</td><td>أبدي</td><td>Fade</td><td>يبهت/يختفي</td></tr>
+            <tr><td>Brag</td><td>يتباهى</td><td>Shade</td><td>ظل الموت</td></tr>
+        </table>
+
+        <h3>Lines 13-14: The Final Promise</h3>
+        <p style="font-weight: bold; color: var(--secondary);" dir="ltr">"So long as men can breathe or eyes can see, So long lives this, and this gives life to thee."<br>
+        <span class="arabic" dir="rtl">طالما أن البشر يتنفسون ويقرأون، ستعيش هذه القصيدة، وهذه القصيدة تمنح الخلود للجمال.</span></p>
+        
+        <h2>🎨 Figures of Speech (مواطن الجمال)</h2>
+        <p><strong>1. Personification (تشخيص):</strong> "Death brag" (الموت يتباهى).</p>
+        <p><strong>2. Metaphor (استعارة):</strong> "Eye of heaven" (الشمس) و "Eternal summer" (جمال الحبيب).</p>
+        <p><strong>3. Rhyme Scheme (نمط القافية):</strong> ABAB CDCD EFEF GG.</p>
+
+
+        <div style="text-align: center; margin-top: 50px;">
+            <p class="start-quiz-instruction" style="font-size: 1.2em; color: var(--primary);">🎉 بعد الانتهاء من الشرح والاستماع، ابدأ الاختبار الآن!</p>
+            <button class="start-quiz-button" onclick="showQuizStart()">ابدأ الاختبار التفاعلي (10 أسئلة)</button>
+        </div>
+
+
+        <div id="quiz-full-section" class="quiz-section" style="display: none;">
+            <h2 style="border:none; text-align: center; color: var(--secondary);">اختبار تحليل القصيدة</h2>
+
+            <div id="start-screen" class="start-screen" style="display: none;">
+                <h3>أهلاً بك! 👋</h3>
+                <p>ادخل اسمك بالكامل لبدء اختبار تحليل القصيدة.</p>
+                <input type="text" id="student-name" class="input-name" placeholder="اكتب اسمك ثلاثي هنا...">
+                <br>
+                <button class="nav-btn" onclick="startQuiz()">ابدأ الاختبار Start Quiz</button>
+            </div>
+
+            <div id="quiz-area" style="display: none;">
+                <div class="info-bar">
+                    <span id="question-counter">السؤال: 1 / 10</span>
+                    <span class="timer">⏱️ <span id="time-left">05:00</span></span>
+                </div>
+
+                <div id="questions-container">
+                    </div>
+
+                <div class="controls">
+                    <button id="next-btn" class="nav-btn" onclick="nextQuestion()" style="display: none;">Next السؤال التالي</button>
+                </div>
+            </div>
+
+            <div id="result-area" class="result-box">
+                <h2>نتيجتك / Your Result</h2>
+                <div class="score-circle" id="final-score">0/10</div>
+                <p id="feedback-msg" style="font-size: 1.2em; margin-bottom: 20px;"></p>
+                
+                <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                    <span style="font-size: 1.2em;">📱</span> إرسال التقرير للمستر على واتساب
+                </button>
+                
+                <br><br>
+                <button class="nav-btn" onclick="location.reload()" style="background:#7f8c8d; font-size: 0.9em;">إعادة الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        //  إعدادات المعلم - Teacher Settings
+        // ==========================================
+        
+        // ضع رقم الواتس آب الخاص بك هنا (مع كود الدولة 20 لمصر)
+        const teacherPhoneNumber = "201000000000"; // ⬅️⬅️ عدل هذا الرقم برقمك أنت
+
+        // ==========================================
+
+        const questions = [
+            {
+                q: "1. The poet says summer is inferior to the beloved because of the:",
+                options: ["a) Long hot days and lack of shade.", "b) Rough winds and short duration.", "c) Many flowers that fade quickly.", "d) High temperature and humidity."],
+                answer: 1
+            },
+            {
+                q: "2. The phrase 'summer's lease' is a metaphor for:",
+                options: ["a) The short period of time summer lasts.", "b) The rent paid to enjoy summer.", "c) The poet's debt to nature.", "d) The length of the poem itself."],
+                answer: 0
+            },
+            {
+                q: "3. Beauty fades due to 'chance or nature's changing course' (lines 7-8), meaning:",
+                options: ["a) By random destruction or disease.", "b) Due to the lack of sun in winter.", "c) Because the beloved is neglectful of their looks.", "d) By accident or through the natural process of change."],
+                answer: 3
+            },
+            {
+                q: "4. The metaphor 'the eye of heaven' refers to the:",
+                options: ["a) Beloved's face.", "b) The poet's muse.", "c) The Sun.", "d) A clear star in the sky."],
+                answer: 2
+            },
+            {
+                q: "5. The literary device used when 'Nor shall Death brag' is mentioned is:",
+                options: ["a) Personification.", "b) Simile.", "c) Hyperbole.", "d) Alliteration."],
+                answer: 0
+            },
+            {
+                q: "6. The metaphor 'thy eternal summer' represents:",
+                options: ["a) A happy holiday the beloved spent.", "b) Shakespeare’s long career as a poet.", "c) The everlasting youth and beauty of the beloved.", "d) The perfect weather in the afterlife."],
+                answer: 2
+            },
+            {
+                q: "7. The turning point (Volta) of the sonnet is marked by the word:",
+                options: ["a) Shall (Line 1).", "b) Sometime (Line 5).", "c) But (Line 9).", "d) So long (Line 13)."],
+                answer: 2
+            },
+            {
+                q: "8. The central theme Shakespeare explores is:",
+                options: ["a) The sadness of aging and death.", "b) The power of art to defeat time.", "c) The overwhelming heat of summer in England.", "d) The importance of money for immortality."],
+                answer: 1
+            },
+            {
+                q: "9. The final couplet guarantees the beloved's immortality through:",
+                options: ["a) The poem itself.", "b) The beloved's good deeds.", "c) The poet's wealth.", "d) Their children."],
+                answer: 0
+            },
+            {
+                q: "10. The beloved is described as 'more temperate' than summer, meaning:",
+                options: ["a) More passionate and energetic.", "b) More formal and reserved.", "c) More calm, mild, and balanced.", "d) More critical of others."],
+                answer: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft = 300; // 5 minutes
+        let timerInterval;
+        let studentName = "";
+
+        const container = document.getElementById('questions-container');
+        const nextBtn = document.getElementById('next-btn');
+        const quizStartScreen = document.getElementById('start-screen');
+        const quizArea = document.getElementById('quiz-area');
+        const quizFullSection = document.getElementById('quiz-full-section');
+        const resultArea = document.getElementById('result-area');
+
+
+        // Function to reveal the quiz section after analysis reading
+        function showQuizStart() {
+            quizFullSection.style.display = 'block';
+            quizStartScreen.style.display = 'block';
+            document.querySelector('.start-quiz-button').style.display = 'none'; 
+            window.scrollTo(0, document.body.scrollHeight); // Scroll to the bottom
+        }
+
+        // --- Quiz Logic ---
+
+        function startQuiz() {
+            studentName = document.getElementById('student-name').value;
+            if (studentName.trim() === "") {
+                alert("من فضلك اكتب اسمك أولاً - Please enter your name");
+                return;
+            }
+            quizStartScreen.style.display = 'none';
+            quizArea.style.display = 'block';
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            container.innerHTML = `
+                <div class="question-box active">
+                    <div class="question-text">${q.q}</div>
+                    <div class="options">
+                        ${q.options.map((opt, index) => `
+                            <div class="option-btn" onclick="checkAnswer(this, ${index})">${opt}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('question-counter').innerText = `السؤال: ${currentQuestion + 1} / ${questions.length}`;
+            nextBtn.style.display = 'none';
+        }
+
+        function checkAnswer(element, selectedIndex) {
+            if (document.querySelector('.option-btn.correct') || document.querySelector('.option-btn.wrong')) return;
+
+            const correctIndex = questions[currentQuestion].answer;
+            const options = document.querySelectorAll('.option-btn');
+
+            if (selectedIndex === correctIndex) {
+                element.classList.add('correct');
+                score++;
+            } else {
+                element.classList.add('wrong');
+                options[correctIndex].classList.add('correct');
+            }
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                document.getElementById('time-left').innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showResult();
+                }
+            }, 1000);
+        }
+
+        function showResult() {
+            clearInterval(timerInterval);
+            quizArea.style.display = 'none';
+            resultArea.style.display = 'block';
+            document.getElementById('final-score').innerText = `${score}/${questions.length}`;
+            
+            let msg = "";
+            if (score >= 9) msg = "ممتاز يا بطل! 🌟 Excellent";
+            else if (score >= 6) msg = "جيد جداً 👍 Good Job";
+            else msg = "ذاكر كويس وحاول تاني 💪 Study Harder";
+            
+            document.getElementById('feedback-msg').innerText = msg;
+        }
+
+        function sendToWhatsApp() {
+            const message = `*نتيجة اختبار تحليل قصيدة* 📜%0A` +
+                            `-----------------------------%0A` +
+                            `👤 *الطالب:* ${studentName}%0A` +
+                            `📚 *الامتحان:* Sonnet 18 Analysis%0A` +
+                            `✅ *الدرجة:* ${score} من ${questions.length}%0A` +
+                            `📊 *التقدير:* ${(score/questions.length)*100}%%0A` +
+                            `-----------------------------`;
+            
+            const url = `https://wa.me/${teacherPhoneNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+        
+        // Initial setup
+        window.onload = function() {
+            // Only hide the full quiz section initially, the button remains visible
+            document.getElementById('quiz-full-section').style.display = 'none'; 
+            
+        };
+    </script>
+</body>
+</html>
